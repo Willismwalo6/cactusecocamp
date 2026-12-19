@@ -1,0 +1,80 @@
+/* ADD YOUR PHOTOS AND VIDEOS HERE. Nothing else needs editing.
+   1. Copy files into /images or /videos
+   2. Put the path next to the matching slot, e.g. 'hero-1': 'images/sunrise.jpg'
+   Empty slots show the illustrated placeholder. */
+window.SLOTS = {
+  'hero-1':'images/picnic-acacias.jpg',
+  'hero-2':'images/tents-acacia.jpg',
+  'hero-3':'images/acacia-panorama.jpg',
+  'hero-4':'images/lake-evening.jpg',
+  'intro-1':'images/lodge-steps.jpg',
+  'intro-2':'images/veranda-tables.jpg',
+  'room':'images/room-bed.jpg',
+  'room-2':'images/shower.jpg',
+  'tent':'images/twin-tent.jpg',
+  'tent-2':'images/safari-tent.jpg',
+  'camping':'images/grounds.jpg',
+  'camping-2':'images/tents-shade.jpg',
+  'dining':'images/dining-veranda.jpg',
+  'dining-2':'images/dining-hall.jpg',
+  'breakfast':'images/breakfast.jpg',
+  'lunch':'images/chicken-plate.jpg',
+  'dinner':'images/veranda-tables.jpg',
+  'walk':'images/cactus-lawn.jpg',
+  'birds':'images/pelicans.jpg',
+  'hike':'images/grounds.jpg',
+  'lake':'images/lake-evening.jpg',
+  'nearby':'images/acacia-panorama.jpg',
+  'relax':'images/volleyball.jpg',
+  'groups':'images/tents-acacia.jpg',
+  'couples':'images/lake-evening.jpg',
+  'family':'images/volleyball.jpg',
+  'corporate':'images/dining-hall.jpg',
+  'celebrate':'images/cottage-door.jpg',
+  'home-g1':'images/lodge-cottage.jpg',
+  'home-g2':'images/picnic-acacias.jpg',
+  'home-g3':'images/chicken-plate.jpg',
+  'home-g4':'images/twin-tent.jpg',
+  'home-g5':'images/veranda-umbrellas.jpg',
+  'home-g6':'images/lake-evening.jpg',
+  'hero-stay':'images/lodge-cottage.jpg',
+  'hero-dining':'images/dining-hall.jpg',
+  'hero-experiences':'images/acacia-panorama.jpg',
+  'hero-gallery':'images/grounds.jpg',
+  'hero-events':'images/tents-acacia.jpg',
+  'hero-contact':'images/lodge-steps.jpg',
+  'cta':'images/lake-evening.jpg',
+  'location':'images/camp-sign.jpg'
+};
+
+/* GALLERY. category: stay | nature | food | outdoor | guests
+   Photo:   {cat:'nature', src:'images/lake.jpg', title:'Lake at dawn'}
+   Video:   {cat:'guests', video:'videos/tour.mp4', src:'images/tour-cover.jpg', title:'Camp tour'}
+   YouTube: {cat:'guests', youtube:'VIDEO_ID', title:'Camp tour'} */
+window.GALLERY = [
+  {cat:'outdoor', src:'images/picnic-acacias.jpg', title:'Picnic tables under acacias', shape:'square'},
+  {cat:'nature', src:'images/pelicans.jpg', title:'Pelicans on the shore', shape:'wide'},
+  {cat:'food', src:'images/dining-hall.jpg', title:'Dining hall', shape:'square'},
+  {cat:'stay', src:'images/twin-tent.jpg', title:'Twin tent', shape:'land'},
+  {cat:'food', src:'images/dining-veranda.jpg', title:'Dining veranda', shape:'tall'},
+  {cat:'nature', src:'images/lake-evening.jpg', title:'Lake Elementaita', shape:'land'},
+  {cat:'stay', src:'images/tents-acacia.jpg', title:'Tents among the trees', shape:'square'},
+  {cat:'food', src:'images/chicken-plate.jpg', title:'Chicken and potatoes', shape:'tall'},
+  {cat:'stay', src:'images/lodge-cottage.jpg', title:'Thatched lodge', shape:'land'},
+  {cat:'outdoor', src:'images/grounds.jpg', title:'The grounds', shape:'land'},
+  {cat:'stay', src:'images/family-tent.jpg', title:'Inside a shared tent', shape:'square'},
+  {cat:'food', src:'images/breakfast.jpg', title:'Breakfast', shape:'square'},
+  {cat:'nature', src:'images/acacia-panorama.jpg', title:'Acacia woodland', shape:'wide'},
+  {cat:'food', src:'images/veranda-tables.jpg', title:'Veranda tables', shape:'land'},
+  {cat:'stay', src:'images/safari-tent.jpg', title:'Safari tent', shape:'square'},
+  {cat:'outdoor', src:'images/lodge-steps.jpg', title:'Lodge steps', shape:'land'},
+  {cat:'stay', src:'images/shower.jpg', title:'En-suite shower', shape:'land'},
+  {cat:'outdoor', src:'images/volleyball.jpg', title:'Volleyball lawn', shape:'land'},
+  {cat:'nature', src:'images/cactus-lawn.jpg', title:'Cactus and lawn', shape:'wide'},
+  {cat:'outdoor', src:'images/veranda-umbrellas.jpg', title:'Veranda seating', shape:'wide'},
+  {cat:'outdoor', src:'images/camp-sign.jpg', title:'Camp entrance sign', shape:'land'},
+  {cat:'stay', src:'images/room-bed.jpg', title:'Room detail', shape:'tall'},
+  {cat:'stay', src:'images/thatched-entrance.jpg', title:'Thatched entrance', shape:'land'},
+  {cat:'stay', src:'images/cottage-door.jpg', title:'Cottage door', shape:'wide'},
+  {cat:'stay', src:'images/tents-shade.jpg', title:'Tents on the lawn', shape:'land'}
+];
