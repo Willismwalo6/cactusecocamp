@@ -17,8 +17,9 @@ document.body.insertAdjacentHTML('beforeend',`<footer class="site-foot"><div cla
 
 /* video reel */
 $$('.reel').forEach(r=>{const v=$('video',r),b=$('.reel-btn',r);
- b.onclick=()=>{v.muted=false;v.play();r.classList.add('on')};
- v.onclick=()=>{if(v.paused){v.play();r.classList.add('on')}else{v.pause();r.classList.remove('on')}}});
+ const sync=()=>{b.innerHTML=v.muted?'&#128263;':'&#128266;';b.ariaLabel=v.muted?'Turn sound on':'Turn sound off'};sync();
+ new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.4}).observe(r);
+ b.onclick=()=>{v.muted=!v.muted;sync();if(v.paused)v.play()}});
 /* media */
 const img=(src,alt,eager)=>`<img src="${src}" alt="${alt}" loading="${eager?'eager':'lazy'}" decoding="async">`;
 function fill(el){const src=(window.SLOTS||{})[el.dataset.slot];if(!src)return;el.classList.add('filled');el.innerHTML=img(src,el.dataset.label||'',el.dataset.slot==='hero-1')}
