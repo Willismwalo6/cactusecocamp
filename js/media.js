@@ -52,6 +52,7 @@ window.SLOTS = {
    Video:   {cat:'guests', video:'videos/tour.mp4', src:'images/tour-cover.jpg', title:'Camp tour'}
    YouTube: {cat:'guests', youtube:'VIDEO_ID', title:'Camp tour'} */
 window.GALLERY = [
+  {cat:'guests', src:'images/camp-tour-poster.jpg', video:'videos/camp-tour.mp4', title:'Camp walkthrough', shape:'tall'},
   {cat:'outdoor', src:'images/picnic-acacias.jpg', title:'Picnic tables under acacias', shape:'square'},
   {cat:'nature', src:'images/pelicans.jpg', title:'Pelicans on the shore', shape:'wide'},
   {cat:'food', src:'images/dining-hall.jpg', title:'Dining hall', shape:'square'},

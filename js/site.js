@@ -11,9 +11,14 @@ const pages=[['index.html','Home'],['accommodation.html','Stay'],['dining.html',
 const here=(location.pathname.split('/').pop()||'index').replace('.html','')||'index';
 const links=pages.map(([h,n])=>`<a href="${h}"${h===here+'.html'?' aria-current="page"':''}>${n}</a>`).join('');
 document.body.insertAdjacentHTML('afterbegin',`<header class="site-head"><a class="logo" href="index.html">Cactus<small>Eco Camp &amp; Lodge</small></a><nav aria-label="Main">${links}</nav><a class="btn solid" href="contact.html#book">Reserve</a></header>`);
+document.body.insertAdjacentHTML('beforeend',here==='contact'?'':`<iframe class="foot-map" title="Map to Cactus Eco Camp and Lodge" src="https://www.google.com/maps?q=-0.4512207,36.2631823&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`);
 document.body.insertAdjacentHTML('beforeend',`<footer class="site-foot"><div class="cols"><div><h3>Cactus Eco Camp &amp; Lodge</h3><p style="margin-top:16px;opacity:.75">Lodge rooms, tents and camping beside Lake Elementaita, in the heart of Kenya's Rift Valley.</p></div><div><h4>Explore</h4>${links}<a href="privacy.html">Privacy policy</a></div><div><h4>Reservations</h4><a href="tel:+${PHONE}">Call ${SHOW}</a><a href="${wa('Hello Cactus Eco Camp and Lodge, I have an enquiry.')}" target="_blank" rel="noopener">WhatsApp us</a><a href="${MAP}" target="_blank" rel="noopener">Off the Nairobi–Nakuru Highway, Gilgil</a></div></div><p class="base">© ${new Date().getFullYear()} Cactus Eco Camp and Lodge · Lake Elementaita, Nakuru County, Kenya</p></footer>
 <a class="wa" href="${wa('Hello Cactus Eco Camp and Lodge, I would like to make a booking enquiry.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8 8 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8a11 11 0 0 0 4.2 3.7c1.5.6 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.3-.2Z"/></svg><span>WhatsApp</span></a>`);
 
+/* video reel */
+$$('.reel').forEach(r=>{const v=$('video',r),b=$('.reel-btn',r);
+ b.onclick=()=>{v.muted=false;v.play();r.classList.add('on')};
+ v.onclick=()=>{if(v.paused){v.play();r.classList.add('on')}else{v.pause();r.classList.remove('on')}}});
 /* media */
 const img=(src,alt,eager)=>`<img src="${src}" alt="${alt}" loading="${eager?'eager':'lazy'}" decoding="async">`;
 function fill(el){const src=(window.SLOTS||{})[el.dataset.slot];if(!src)return;el.classList.add('filled');el.innerHTML=img(src,el.dataset.label||'',el.dataset.slot==='hero-1')}
@@ -80,6 +85,6 @@ const map=$('#map');
 const loadMap=()=>{if(map)map.outerHTML='<iframe class="map" title="Map to Cactus Eco Camp and Lodge" src="https://www.google.com/maps?q=-0.4512207,36.2631823&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'};
 const choice=store.get('cactus-consent');
 if(choice==='all')loadMap();else if(map)$('button',map).onclick=loadMap;
-if(!choice){document.body.insertAdjacentHTML('beforeend','<div class="cookie" role="region" aria-label="Cookie notice"><p>We remember your cookie choice on this device. Google Maps may set its own cookies when loaded. <a href="privacy.html">Privacy policy</a></p><div class="actions"><button class="btn solid" data-c="all">Accept all</button><button class="btn" data-c="essential">Essential only</button></div></div>');
+if(!choice){document.body.insertAdjacentHTML('beforeend','<div class="cookie" role="region" aria-label="Cookie notice"><p>We remember your cookie choice on this device. Google Maps may set its own cookies. <a href="privacy.html">Privacy policy</a></p><div class="actions"><button class="btn solid" data-c="all">Accept all</button><button class="btn" data-c="essential">Essential only</button></div></div>');
  $('.cookie').onclick=e=>{const c=e.target.dataset.c;if(!c)return;store.set('cactus-consent',c);if(c==='all')loadMap();$('.cookie').remove()}}
 })();
